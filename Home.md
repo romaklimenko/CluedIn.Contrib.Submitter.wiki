@@ -163,9 +163,7 @@ The records counts show how many records were parsed from the payload (received)
 The Submitter fails fast. I.e., if you posted 100 thousand records in the same batch, and the record number 255 didn't have a property needed to create an Origin Entity Code, the submitter will not check the remaining 99745 records and will return a "Bad Request" with: received - 100000, accepted - 254, rejected - 99746. Also, the `errors` collection will contain information about the problematic record, so you will easily localize the problem.
 
 
-## Fansy features
-
-### Request compression
+## Request compression
 
 You can speed up network communication with [request compression](https://developer.mozilla.org/en-US/docs/Web/HTTP/Compression). A 1Gb CSV file can usually be compressed to 200-250Mb, so you will not cross the response size limit and will send your data faster.
 
@@ -197,10 +195,13 @@ def post_batch(batch):
         print(response.text)
 ```
 
-### Open Telemetry
-
-TBD
 
 ## Pros and cons
 
-TBD
+As it usually happens, the same feature can be an advantage or a disadvantage, depending on who uses it.
+
+The main difference of the unofficial Submitter is that it simplifies data ingestion by skipping every feature that can be skipped on your way of ingesting data in CluedIn. If you have the Submitter configured, you just have one URL (not counting the query string parameters differences), and you can send any of your data to the same endpoint in almost the same way as you would send it to a standard CluedIn Ingestion Endpoint.
+
+This approach makes life easier for a data engineer who needs to automate the ingestion of multiple datasets in CluedIn. You don't have to create endpoints in UI first, and you don't have to do the UI mapping.
+
+For the same reason, a business user will prefer the standard CluedIn Ingestion Endpoints approach because all configuration happens in CluedIn UI with the ability to preview, automatically map properties to existing vocabularies, create missing vocabularies, etc.
