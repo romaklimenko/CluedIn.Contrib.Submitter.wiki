@@ -181,7 +181,7 @@ def post_batch(batch):
     compressed_data = gzip.compress(json.dumps(batch).encode('utf-8'))
     
     response = requests.post(
-        url='https://app.23.96.125.84.sslip.io/submitter/data?entity_type=/Test&origin_code=Test:UUID&vocab_prefix=test.demo&name=Name',
+        url='https://app.mycluedindomain.com/submitter/data?entity_type=/Test&origin_code=Test:UUID&vocab_prefix=test.demo&name=Name',
         data=compressed_data,
         headers={
             "Authorization": f"Bearer {CLUEDIN_TOKEN}",
