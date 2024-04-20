@@ -188,11 +188,10 @@ def post_batch(batch):
         },
         timeout=600)
     
-    print(response.status_code)
     try:
-        print(response.json())
+        print(response.status_code, response.json())
     except:
-        print(response.text)
+        print(response.status_code, response.text)
 ```
 
 
