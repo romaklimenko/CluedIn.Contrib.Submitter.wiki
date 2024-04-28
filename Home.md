@@ -1,3 +1,5 @@
+https://youtu.be/OrrXgSTDAl8
+
 CluedIn Contrib Submitter is a non-official implementation of a clue submitter for CluedIn.
 
 It has pros and cons compared to the standard CluedIn data ingestion methods. A more detailed comparison will be discussed after describing how this Submitter works.
